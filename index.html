@@ -651,13 +651,13 @@
     setSearchResultsMessage(t('dictionaryLoading'));
 
     try {
-      const res = await fetch('https://beta.pokeapi.co/graphql/v1beta', {
+      const res = await fetch('https://graphql.pokeapi.co/v1beta2', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           query: `query {
-            pokemon_v2_pokemon(limit: 15000) { id name is_default pokemon_species_id }
-            pokemon_v2_pokemonspeciesname(where: {language_id: {_eq: ${languageId}}}, limit: 2000) { pokemon_species_id name }
+            pokemon(limit: 15000) { id name is_default pokemon_species_id }
+            pokemonspeciesname(where: {language_id: {_eq: ${languageId}}}, limit: 2000) { pokemon_species_id name }
           }`
         })
       });
@@ -670,9 +670,9 @@
       }
 
       const speciesNameMap = {};
-      data.data.pokemon_v2_pokemonspeciesname.forEach(s => { speciesNameMap[s.pokemon_species_id] = s.name; });
+      data.data.pokemonspeciesname.forEach(s => { speciesNameMap[s.pokemon_species_id] = s.name; });
 
-      data.data.pokemon_v2_pokemon.forEach(p => {
+      data.data.pokemon.forEach(p => {
         const baseName = speciesNameMap[p.pokemon_species_id] || p.name;
         const engName = p.name;
         const formSuffix = getPokemonFormSuffix(engName, p.is_default);
